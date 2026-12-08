@@ -57,7 +57,6 @@ kbd{display:inline-block;padding:2px 7px;background:var(--bg-2);border:1px solid
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes arrowBounce{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 .bot-avatar{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#ff9f43);display:grid;place-items:center;font-size:32px;margin-bottom:20px;animation:bounce 2.4s ease-in-out infinite;box-shadow:0 8px 24px rgba(203,166,247,.25)}
@@ -213,15 +212,21 @@ kbd{display:inline-block;padding:2px 7px;background:var(--bg-2);border:1px solid
 .mt-stat .lbl{font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
 .mt-stat .val{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
 
+/* XP Bar in Profile */
+.xp-bar-container{width:100%;margin-top:16px;background:var(--bg-3);border-radius:8px;padding:12px}
+.xp-bar-info{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px}
+.xp-bar-track{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.xp-bar-fill{height:100%;background:linear-gradient(90deg, var(--accent), #ff9f43);width:0%;transition:width .3s ease}
+
 .mt-pb-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 @media(max-width:768px){.mt-pb-container{grid-template-columns:1fr}}
-.mt-pb-box{background:var(--bg-2);border-radius:12px;padding:20px;display:flex;justify-content:space-around;text-align:center}
-.mt-pb-item{position:relative;padding:10px;min-width:70px}
-.mt-pb-item select{position:absolute;top:-5px;left:-5px;opacity:0;width:100%;height:100%;cursor:pointer;z-index:10}
-.mt-pb-item .arrow{position:absolute;top:-4px;left:-4px;font-size:10px;color:var(--text-dim);background:var(--bg-3);border-radius:50%;width:16px;height:16px;display:grid;place-items:center;pointer-events:none;border:1px solid var(--border)}
-.mt-pb-item .val{font-size:28px;font-weight:700;color:var(--text);line-height:1}
+.mt-pb-box{background:var(--bg-2);border-radius:12px;padding:20px;display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:12px}
+.mt-pb-item{position:relative;padding:10px;min-width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mt-pb-item select{background:var(--bg-3);border:1px solid var(--border);color:var(--text);border-radius:4px;font-size:11px;padding:3px 6px;margin-top:4px;cursor:pointer;outline:none;font-family:inherit}
+.mt-pb-item select:hover{border-color:var(--accent)}
+.mt-pb-item .val{font-size:28px;font-weight:700;color:var(--text);line-height:1;margin-top:8px}
 .mt-pb-item .acc{font-size:12px;color:var(--text-dim);margin-top:4px}
-.mt-pb-item .lbl{font-size:11px;color:var(--text-dim);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.mt-pb-item .lbl{font-size:11px;color:var(--text-dim);margin-top:4px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
 
 .mt-chart-box{background:var(--bg-2);border-radius:12px;padding:24px;margin-bottom:16px;height:300px;display:flex;flex-direction:column}
 .mt-chart-box .section-title{margin-bottom:16px}
@@ -229,13 +234,15 @@ kbd{display:inline-block;padding:2px 7px;background:var(--bg-2);border:1px solid
 
 .mt-recent-box{background:var(--bg-2);border-radius:12px;margin-bottom:16px;overflow:hidden}
 .mt-recent-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg-3)}
-.mt-rt-row{display:grid;grid-template-columns:80px 100px 100px 120px 100px 1fr;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);font-size:13px;align-items:center}
+.mt-rt-row{display:grid;grid-template-columns:70px 80px 90px 100px 100px 80px 100px;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);font-size:13px;align-items:center}
 .mt-rt-row:last-child{border-bottom:none}
 .mt-rt-row.head{background:var(--bg-3);font-size:11px;text-transform:uppercase;color:var(--text-dim);font-weight:600}
 .mt-rt-row .wpm{font-weight:700;color:var(--text)}
 .mt-rt-row .acc{color:var(--text-dim)}
 .mt-rt-row .mode{font-size:11px;background:rgba(255,255,255,.05);padding:2px 6px;border-radius:4px;justify-self:start}
 .mt-rt-row .lang{color:var(--text-dim)}
+.mt-rt-row .diff{color:var(--text-dim);font-size:12px}
+.mt-rt-row .time{color:var(--text-dim);font-size:12px}
 .mt-rt-row .date{color:var(--text-dim);text-align:right}
 
 .chatbot-toggle{position:fixed;bottom:20px;left:20px;z-index:900;width:56px;height:56px;border-radius:50%;background:var(--accent);color:#1a1a1a;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform .15s}
@@ -257,6 +264,7 @@ kbd{display:inline-block;padding:2px 7px;background:var(--bg-2);border:1px solid
 <div class="app">
   <header class="topbar">
     <div class="brand" onclick="goHome()">
+      <div style="margin-right:8px; font-size:20px; margin-top:4px;">👈</div>
       <div class="brand-icon">⌨</div>
       <div class="brand-text"><h1><span>TinyCode</span></h1><p>learn to code, one line at a time</p></div>
     </div>
@@ -343,20 +351,23 @@ kbd{display:inline-block;padding:2px 7px;background:var(--bg-2);border:1px solid
     </div>
 
     <div class="tabs">
-      <button class="tab active" data-tab="lessons" onclick="switchTab('lessons')">📚 Lessons</button>
-      <button class="tab" data-tab="tests" onclick="switchTab('tests')">⌨ Tests</button>
+      <button class="tab" data-tab="lessons" onclick="switchTab('lessons')">📚 Lessons</button>
+      <button class="tab active" data-tab="tests" onclick="switchTab('tests')">⌨ Tests</button>
       <button class="tab" data-tab="leaderboard" onclick="switchTab('leaderboard')">🏆 Leaderboard</button>
     </div>
 
-    <div id="tab-lessons">
+    <div id="tab-lessons" class="hidden">
       <div class="lessons-head">
         <div><h2 id="lessonsTitle">Lessons</h2><div class="stat-line" id="lessonsStats"></div></div>
         <div class="cfg-group"><span class="cfg-label">language</span><div id="lessonLangPills" style="display:flex;flex-wrap:wrap;gap:2px"></div></div>
       </div>
+      <div style="height: 8px; background: var(--bg-3); border-radius: 4px; margin-bottom: 20px; overflow: hidden;">
+        <div id="lessonProgressBar" style="height: 100%; background: #a6e3a1; width: 0%; transition: width 0.3s;"></div>
+      </div>
       <div class="lessons-grid" id="lessonsGrid"></div>
     </div>
 
-    <div id="tab-tests" class="hidden">
+    <div id="tab-tests">
       <div class="config-main">
         <div class="cfg-group"><span class="cfg-label">language</span><div id="langPills" style="display:flex;flex-wrap:wrap;gap:2px"></div></div>
         <div class="cfg-group"><span class="cfg-label">difficulty</span><div id="levelPills" style="display:flex;flex-wrap:wrap;gap:2px"></div></div>
@@ -553,12 +564,16 @@ function explainCode(code, lang){
   if (charCount > 500 || constructs.length >= 4) difficulty = 'advanced';
   if (charCount > 900) difficulty = 'complex';
   const langN = (LANGUAGES.find(l => l.id === lang) || {}).name || lang;
-  let summary;
-  if (constructs.length === 0) summary = `This is a short ${langN} snippet — mostly simple statements. It shows basic syntax without any special programming structures.`;
-  else if (constructs.length === 1) summary = `This ${langN} snippet focuses on ${constructs[0]}. It's a good example of a single concept in action.`;
-  else summary = `This ${langN} snippet combines ${constructs.slice(0, -1).join(', ')} and ${constructs[constructs.length - 1]} to build its logic. Each piece plays a role.`;
+  
+  // High-level purpose description
+  let purpose = `This is a ${langN} snippet. `;
+  if (constructs.length === 0) purpose += `It mostly consists of simple statements and basic syntax without any special programming structures.`;
+  else if (constructs.length === 1) purpose += `Its primary goal is to demonstrate how ${constructs[0]} work in this context.`;
+  else purpose += `It demonstrates how to combine ${constructs.slice(0, -1).join(', ')} and ${constructs[constructs.length - 1]} to build a functional piece of logic.`;
+
+  let summary = purpose;
   summary += ` Overall, it's a ${difficulty} example (${charCount} characters across ${lineCount} meaningful lines).`;
-  return { summary, breakdown, constructs, difficulty };
+  return { summary, purpose, breakdown, constructs, difficulty };
 }
 function explainLine(line, lang, raw){
   if (/^#/.test(line) && !['html','css','sql'].includes(lang)) return 'A comment — the computer ignores this. A note for humans reading the code.';
@@ -705,13 +720,22 @@ function ensureUserFields(user){
   if(!user.history) user.history = [];
   if(!user.leaderboard) user.leaderboard = { totalTypingTime: 0, bestAllTime: null, bestDaily: null, bestDailyDate: null };
   if(!user.pb) user.pb = {};
+  if(!user.xp) user.xp = 0;
+  if(!user.streak) user.streak = 0;
+  if(!user.lastTestDate) user.lastTestDate = null;
   
   // Migrate old pb format to new mode_lang format if needed
   if(user.pb.time15 && user.pb.time15.wpm) {
     const oldPb = user.pb;
     user.pb = {};
     ['time15','time30','time60','time120','words'].forEach(m => {
-      if(oldPb[m]) user.pb[m + '_python'] = oldPb[m];
+      if(oldPb[m]) {
+         if(m === 'words') {
+            user.pb[`words_python_beginner`] = oldPb[m];
+         } else {
+            user.pb[`${m}_python`] = oldPb[m];
+         }
+      }
     });
   }
   return user;
@@ -745,8 +769,20 @@ function formatTime(sec){
   const s = Math.floor(sec%60);
   return `${m}:${s.toString().padStart(2,'0')}`;
 }
+// Level formula: Level 1 starts at 0 XP. Level 2 at 100 XP. Level 3 at 300. Level 4 at 600.
+function getLevelFromXp(xp) {
+  // XP for level n = 100 * (n * (n-1)) / 2
+  let level = 1;
+  while (xp >= 100 * (level * (level + 1)) / 2) {
+    level++;
+  }
+  return level;
+}
+function getXpForLevel(level) {
+  return 100 * ((level - 1) * level) / 2;
+}
 const state = {
-  currentUser: null, isGuest: false, currentView: 'welcome', activeTab: 'lessons',
+  currentUser: null, isGuest: false, currentView: 'welcome', activeTab: 'tests',
   lessonsLang: 'python', onboardLang: null, onboardExp: null,
   introIndex: 0, introTyped: '', introTarget: '', authMode: 'signup',
   prefs: {theme:'catppuccin-mocha',font:'jetbrains',size:16,blink:true,showConsistency:true,afkDetect:true},
@@ -806,15 +842,17 @@ function toggleAuthMode(){renderAuth(state.authMode==='signup'?'login':'signup')
 function submitAuth(e){e.preventDefault();const username=document.getElementById('authUsername').value.trim();const password=document.getElementById('authPassword').value;const errEl=document.getElementById('authError');const result=state.authMode==='signup'?createAccount(username,password):loginUser(username,password);if(result.error){errEl.textContent=result.error;errEl.classList.remove('hidden');return;}state.currentUser=result.user;saveSession(result.user);if(state.onboardLang&&!state.isGuest)state.lessonsLang=state.onboardLang;state.isGuest=false;showDashboard();}
 function continueAsGuest(){state.isGuest=true;if(state.onboardLang&&!state.currentUser)state.lessonsLang=state.onboardLang;showDashboard();toast("Guest mode — progress won't be saved. Create an account anytime.");}
 function promptCreateAccount(){state.isGuest=false;renderAuth('signup');showView('auth');}
-function showDashboard(){const banner=document.getElementById('guestBanner');if(banner)banner.classList.toggle('hidden',!!state.currentUser);updateTopbar();showView('dashboard');switchTab(state.activeTab||'lessons');renderLessonLangPills();renderLessons();initTestUI();startTest();}
+function showDashboard(){const banner=document.getElementById('guestBanner');if(banner)banner.classList.toggle('hidden',!!state.currentUser);updateTopbar();showView('dashboard');switchTab(state.activeTab||'tests');renderLessonLangPills();renderLessons();initTestUI();startTest();}
 function updateTopbar(){
   const right=document.getElementById('topbarRight');
   if(state.currentUser){
     const initials=state.currentUser.username.slice(0,1).toUpperCase();
+    const lvl = getLevelFromXp(state.currentUser.xp || 0);
+    const streakHtml = state.currentUser.streak > 0 ? `<span style="font-size:14px;margin-left:4px;" title="Daily Streak">🔥 ${state.currentUser.streak}</span>` : '';
     right.innerHTML=`
       <div style="position:relative; display:flex; align-items:center;">
-        <div style="position:absolute; left:-28px; font-size:20px; animation:arrowBounce 1.5s infinite" title="View Profile">👉</div>
-        <div class="user-chip" onclick="showProfile()"><div class="user-avatar">${initials}</div><span>${state.currentUser.username}</span></div>
+        <div style="position:absolute; left:-28px; font-size:20px;" title="View Profile">👉</div>
+        <div class="user-chip" onclick="showProfile()"><div class="user-avatar">${initials}</div><span>${state.currentUser.username}</span><span style="background:var(--accent);color:#000;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;margin-left:4px">Lv.${lvl}</span>${streakHtml}</div>
       </div>
       <button class="btn btn-ghost" onclick="logout()">Log out</button>`;
   } else if(state.isGuest){
@@ -822,9 +860,45 @@ function updateTopbar(){
   } else right.innerHTML='';
 }
 function logout(){clearSession();state.currentUser=null;state.isGuest=false;updateTopbar();showWelcomeBot();}
-function switchTab(tab){state.activeTab=tab;document.querySelectorAll('.tab[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));document.getElementById('tab-lessons').classList.toggle('hidden',tab!=='lessons');document.getElementById('tab-tests').classList.toggle('hidden',tab!=='tests');const lbTab=document.getElementById('tab-leaderboard');if(lbTab)lbTab.classList.toggle('hidden',tab!=='leaderboard');if(tab==='tests')setTimeout(()=>{const c=document.getElementById('code');if(c)c.focus();},50);if(tab==='leaderboard')renderLeaderboard();}
+function switchTab(tab){
+  state.activeTab=tab;
+  document.querySelectorAll('.tab[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+  document.getElementById('tab-lessons').classList.toggle('hidden',tab!=='lessons');
+  document.getElementById('tab-tests').classList.toggle('hidden',tab!=='tests');
+  const lbTab=document.getElementById('tab-leaderboard');
+  if(lbTab)lbTab.classList.toggle('hidden',tab!=='leaderboard');
+  
+  if(tab==='tests'){setTimeout(()=>{const c=document.getElementById('code');if(c)c.focus();},50);}
+  if(tab==='leaderboard'){renderLeaderboard();}
+  if(tab==='lessons'){
+    renderLessons(); // Ensure progress bar updates when tab clicked
+  }
+}
 function renderLessonLangPills(){const wrap=document.getElementById('lessonLangPills');wrap.innerHTML='';for(const l of LANGUAGES){const b=document.createElement('button');b.className='pill'+(l.id===state.lessonsLang?' active':'');b.textContent=l.name;b.onclick=()=>{state.lessonsLang=l.id;renderLessonLangPills();renderLessons();};wrap.appendChild(b);}}
-function renderLessons(){const grid=document.getElementById('lessonsGrid');const lessons=buildLessonsForLanguage(state.lessonsLang);const done=state.currentUser?.progress.lessonsDone||{};let doneCount=0;grid.innerHTML='';for(const lesson of lessons){const isDone=done[state.lessonsLang+':'+lesson.index];if(isDone)doneCount++;const card=document.createElement('button');card.className='lesson-card'+(isDone?' completed':'');card.innerHTML=`<div class="lesson-num">${isDone?'✓':lesson.index}</div><div class="lesson-info"><h4>${lesson.title}</h4><p>${lesson.desc}</p><div class="lesson-meta"><span class="lesson-level">${levelName(lesson.level)}</span></div></div>`;card.onclick=()=>openLesson(lesson);grid.appendChild(card);}document.getElementById('lessonsTitle').textContent=`${langName(state.lessonsLang)} lessons`;document.getElementById('lessonsStats').textContent=`${doneCount} / ${lessons.length} completed`;}
+function renderLessons(){
+  const grid=document.getElementById('lessonsGrid');
+  const lessons=buildLessonsForLanguage(state.lessonsLang);
+  const done=state.currentUser?.progress.lessonsDone||{};
+  let doneCount=0;
+  grid.innerHTML='';
+  for(const lesson of lessons){
+    const isDone=done[state.lessonsLang+':'+lesson.index];
+    if(isDone)doneCount++;
+    const card=document.createElement('button');
+    card.className='lesson-card'+(isDone?' completed':'');
+    card.innerHTML=`<div class="lesson-num">${isDone?'✓':lesson.index}</div><div class="lesson-info"><h4>${lesson.title}</h4><p>${lesson.desc}</p><div class="lesson-meta"><span class="lesson-level">${levelName(lesson.level)}</span></div></div>`;
+    card.onclick=()=>openLesson(lesson);
+    grid.appendChild(card);
+  }
+  
+  document.getElementById('lessonsTitle').textContent=`${langName(state.lessonsLang)} lessons`;
+  document.getElementById('lessonsStats').textContent=`${doneCount} / ${lessons.length} completed`;
+  
+  // Update Progress Bar
+  const pct = lessons.length > 0 ? Math.round((doneCount / lessons.length) * 100) : 0;
+  const pb = document.getElementById('lessonProgressBar');
+  if (pb) pb.style.width = pct + '%';
+}
 let currentLesson=null;
 function openLesson(lesson){currentLesson=lesson;const modal=document.createElement('div');modal.className='modal-backdrop';modal.id='lessonModal';const breakdownHtml=lesson.explanation.breakdown.map(b=>`<div class="explain-line"><div class="explain-line-num">${b.lineNum}</div><div class="explain-line-content"><div class="explain-line-code">${escapeHtml(b.code)}</div><div class="explain-line-text">${b.expl}</div></div></div>`).join('');modal.innerHTML=`<div class="modal lg"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:16px"><div><h2 style="font-size:22px;margin-bottom:4px">${lesson.index}. ${lesson.title}</h2><div style="font-size:12px;color:var(--text-dim)">${langName(lesson.lang)} · ${levelName(lesson.level)}</div></div><button class="icon-btn" onclick="closeLesson()">✕</button></div><p style="color:var(--text-dim);margin-bottom:24px;line-height:1.7;font-size:14px">${lesson.desc}</p><div class="section-title">Example code</div><div class="lesson-code">${highlight(lesson.code,lesson.lang)}</div><div class="section-title">What this code does</div><div class="expl-summary" style="margin-bottom:16px"><div class="expl-summary-head">✨ guide summary</div><p>${lesson.explanation.summary}</p></div><div class="explain-body">${breakdownHtml}</div><div class="actions-row" style="margin-top:24px"><button class="btn btn-primary" onclick="completeLesson()">Mark complete ✓</button><button class="btn btn-secondary" onclick="closeLesson()">Close</button></div></div>`;document.body.appendChild(modal);modal.onclick=(e)=>{if(e.target===modal)closeLesson();};}
 function closeLesson(){const m=document.getElementById('lessonModal');if(m)m.remove();currentLesson=null;}
@@ -930,20 +1004,49 @@ function updateTestStats(){
   const incorrect=t.typed.length-correct;t.correct=correct;t.incorrect=incorrect;
   const acc=t.typed.length===0?100:Math.round(correct/t.typed.length*100);
   let wpm=0;if(t.startTime){const end=t.endTime||Date.now();const min=(end-t.startTime)/60000;if(min>0)wpm=Math.round((correct/5)/min);}
-  let time=0;if(t.startTime){const end=t.endTime||Date.now();time=(end-t.startTime)/1000;}
-  document.getElementById('stWpm').textContent=wpm;
-  document.getElementById('stAcc').textContent=acc+'%';
-  if(!(t.mode.startsWith('time')&&t.status==='typing'))document.getElementById('stTime').textContent=time.toFixed(1)+'s';
-  document.getElementById('stErr').textContent=incorrect;
+  
+  let timeDisplay = '0s';
+  if (t.startTime) {
+      if (t.mode.startsWith('time') && t.status === 'typing') {
+          const remaining = Math.max(0, t.timeLimit - (Date.now() - t.startTime) / 1000);
+          timeDisplay = remaining.toFixed(0) + 's';
+      } else {
+          const elapsed = ((t.endTime || Date.now()) - t.startTime) / 1000;
+          timeDisplay = elapsed.toFixed(1) + 's';
+      }
+  }
+  
+  document.getElementById('stWpm').textContent = wpm;
+  document.getElementById('stAcc').textContent = acc + '%';
+  document.getElementById('stTime').textContent = timeDisplay;
+  document.getElementById('stErr').textContent = incorrect;
 }
 function updateTestFooter(){const t=state.test;const f=document.getElementById('footerHint');if(t.status==='idle')f.innerHTML='type to begin · <kbd>esc</kbd> change options (themes, fonts, mode) · <kbd>tab</kbd> new test';else if(t.status==='typing')f.innerHTML='<kbd>esc</kbd> restart · <kbd>tab</kbd> new test';else f.innerHTML='<kbd>esc</kbd> open options · <kbd>tab</kbd> new test';}
 function handleTestKey(e){
   const t=state.test;if(t.status==='finished')return;
   if(e.key==='Tab'){e.preventDefault();startTest();return;}
   if(e.key==='Backspace'){e.preventDefault();if(t.typed.length>0){t.typed=t.typed.slice(0,-1);renderTestCode();updateTestStats();}return;}
-  let ch=null;if(e.key==='Enter'){e.preventDefault();ch='\n';}
+  
+  let ch=null;
+  if(e.key==='Enter'){
+    e.preventDefault();
+    // Auto-indent logic: calculate the spaces for the next line
+    const nextNewlineIdx = t.target.indexOf('\n', t.typed.length);
+    if (nextNewlineIdx !== -1) {
+        let spaces = '';
+        let i = nextNewlineIdx + 1;
+        while (i < t.target.length && t.target[i] === ' ') {
+            spaces += ' ';
+            i++;
+        }
+        ch = '\n' + spaces;
+    } else {
+        ch = '\n';
+    }
+  }
   else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();ch=e.key;}
   else return;
+  
   const now=Date.now();t.afkLastKey=now;t.afkFlagged=false;
   if(!t.startTime){
     t.startTime=now;t.status='typing';startTestSampling();if(t.mode.startsWith('time'))startTimeCountdown();
@@ -954,7 +1057,9 @@ function handleTestKey(e){
   }
   if(t.typed.length>=t.target.length)return;
   t.typed+=ch;
-  if(t.typed.length===t.target.length){t.endTime=now;t.status='finished';stopTestSampling();stopTimeCountdown();renderTestResults();updateTestStats();updateTestFooter();return;}
+  
+  // Check if finished
+  if(t.typed.length>=t.target.length){t.endTime=now;t.status='finished';stopTestSampling();stopTimeCountdown();renderTestResults();updateTestStats();updateTestFooter();return;}
   renderTestCode();updateTestStats();updateTestFooter();
 }
 let testSampleInterval=null;
@@ -965,7 +1070,25 @@ function startTestSampling(){
 }
 function stopTestSampling(){if(testSampleInterval){clearInterval(testSampleInterval);testSampleInterval=null;}if(afkCheckInterval){clearInterval(afkCheckInterval);afkCheckInterval=null;}const b=document.getElementById('afkBadge');if(b)b.remove();}
 let timeCountdownInterval=null;let afkCheckInterval=null;
-function startTimeCountdown(){stopTimeCountdown();const t=state.test;if(!t.timeLimit)return;document.getElementById('stTime').textContent=t.timeLimit.toFixed(0)+'s';timeCountdownInterval=setInterval(()=>{if(t.status!=='typing')return;const elapsed=(Date.now()-t.startTime)/1000;const remaining=Math.max(0,t.timeLimit-elapsed);document.getElementById('stTime').textContent=remaining.toFixed(0)+'s';if(remaining<=0){t.endTime=Date.now();t.status='finished';stopTestSampling();stopTimeCountdown();renderTestResults();updateTestFooter();}},100);}
+function startTimeCountdown(){
+  stopTimeCountdown();
+  const t = state.test;
+  if(!t.timeLimit) return;
+  
+  timeCountdownInterval = setInterval(() => {
+    if(t.status !== 'typing') return;
+    updateTestStats(); // This updates the timer visually
+    const remaining = t.timeLimit - (Date.now() - t.startTime) / 1000;
+    if(remaining <= 0){
+      t.endTime = Date.now();
+      t.status = 'finished';
+      stopTestSampling();
+      stopTimeCountdown();
+      renderTestResults();
+      updateTestFooter();
+    }
+  }, 100);
+}
 function stopTimeCountdown(){if(timeCountdownInterval){clearInterval(timeCountdownInterval);timeCountdownInterval=null;}}
 function startAfkCheck(){if(afkCheckInterval)clearInterval(afkCheckInterval);afkCheckInterval=setInterval(()=>{const t=state.test;if(t.status!=='typing')return;if(state.prefs.afkDetect===false)return;const idle=(Date.now()-t.afkLastKey)/1000;const badge=document.getElementById('afkBadge');if(idle>10&&!t.afkFlagged){t.afkFlagged=true;if(!badge){const b=document.createElement('span');b.id='afkBadge';b.className='afk-badge';b.textContent='👁 AFK detected';document.getElementById('stats').appendChild(b);}}else if(idle<=5&&t.afkFlagged){t.afkFlagged=false;if(badge)badge.remove();}},500);}
 function isTestSettingsOpen(){return document.getElementById('configExtra').classList.contains('open');}
@@ -981,43 +1104,73 @@ function renderTestResults(){
   if(t.samples.length>1){const vals=t.samples.map(s=>s.wpm).filter(v=>v>0);if(vals.length>1){const mean=vals.reduce((a,b)=>a+b,0)/vals.length;const variance=vals.reduce((a,v)=>a+(v-mean)**2,0)/vals.length;const std=Math.sqrt(variance);consistency=Math.max(0,Math.round((1-std/mean)*100));}}
   
   let isPB=false;
-  let lbMsg='';
+  let xpGained = 0;
+  let newLevel = 1;
+  let leveledUp = false;
+  let streakMsg = '';
+
   if(state.currentUser){
     state.currentUser.progress.testsCompleted = (state.currentUser.progress.testsCompleted || 0) + 1;
     
-    // Save PB using new language-specific format
+    // Save PB
+    let pbKey = '';
     const modeKey = t.mode.startsWith('time') ? t.mode : 'words';
-    const pbKey = modeKey + '_' + t.lang;
+    if (modeKey === 'words') {
+        pbKey = `words_${t.lang}_${t.level}`;
+    } else {
+        pbKey = `${modeKey}_${t.lang}`;
+    }
     if(!state.currentUser.pb[pbKey] || wpm > state.currentUser.pb[pbKey].wpm){
-      state.currentUser.pb[pbKey] = { wpm, acc, date: Date.now() };
-      isPB = true;
+        state.currentUser.pb[pbKey] = { wpm, acc, date: Date.now() };
+        isPB = true;
     }
 
-    // Save History
-    state.currentUser.history.push({ wpm, acc, mode: t.mode, lang: t.lang, date: Date.now(), time });
-    if(state.currentUser.history.length > 100) state.currentUser.history.shift();
+    // Save History (Limit 20)
+    state.currentUser.history.push({ wpm, acc, mode: t.mode, lang: t.lang, level: t.level, date: Date.now(), time });
+    if(state.currentUser.history.length > 20) state.currentUser.history.shift();
 
-    // Leaderboard logic
+    // All tests count towards leaderboard progression
+    const lb = state.currentUser.leaderboard;
+    lb.totalTypingTime += time;
+    
+    // Only 15s/60s update daily/alltime best
     if (LEADERBOARD_MODES.includes(t.mode) && wpm > 0) {
-      const lb = state.currentUser.leaderboard;
       const today = new Date().toISOString().slice(0,10);
       const result = { wpm, acc, raw, mode: t.mode, timeLimit: t.timeLimit, lang: t.lang, level: t.level, timestamp: Date.now() };
       
-      lb.totalTypingTime += time;
       if (!lb.bestAllTime || wpm > lb.bestAllTime.wpm) lb.bestAllTime = result;
       if (lb.bestDailyDate !== today) { lb.bestDaily = null; lb.bestDailyDate = today; }
       if (!lb.bestDaily || wpm > lb.bestDaily.wpm) lb.bestDaily = result;
-      
-      const remaining = Math.max(0, LEADERBOARD_MIN_SECONDS - lb.totalTypingTime);
-      lbMsg = remaining > 0
-        ? `🏆 Leaderboard: ${formatTime(lb.totalTypingTime)} typed · need ${formatTime(LEADERBOARD_MIN_SECONDS)} total to appear (${formatTime(remaining)} to go)`
-        : `🏆 Leaderboard eligible! Your best 15s/60s test is on the board.`;
-    } else {
-      lbMsg = '🏆 Only 15s and 60s tests count toward the leaderboard.';
     }
+
+    // XP & Streak Calculation
+    if (acc >= 75) {
+        const lvlMult = { beginner: 1, intermediate: 1.2, advanced: 1.5, expert: 2, master: 2.5, peak: 3 }[t.level] || 1;
+        xpGained = Math.round((wpm * (acc/100) * time / 60) * lvlMult * 2);
+        state.currentUser.xp = (state.currentUser.xp || 0) + xpGained;
+        
+        const oldLevel = getLevelFromXp((state.currentUser.xp || 0) - xpGained);
+        newLevel = getLevelFromXp(state.currentUser.xp);
+        leveledUp = newLevel > oldLevel;
+        
+        // Streak logic
+        const today = new Date().toISOString().slice(0,10);
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+        if (state.currentUser.lastTestDate !== today) {
+            if (state.currentUser.lastTestDate === yesterday) {
+                state.currentUser.streak += 1;
+            } else {
+                state.currentUser.streak = 1;
+            }
+            state.currentUser.lastTestDate = today;
+        }
+        streakMsg = state.currentUser.streak > 0 ? `🔥 ${state.currentUser.streak} day streak!` : '';
+    } else {
+        xpGained = 0;
+        streakMsg = `Accuracy below 75% — no XP gained.`;
+    }
+
     updateUserProgress(state.currentUser);
-  } else {
-    lbMsg = '🏆 Create an account to appear on the leaderboard (15s/60s tests only).';
   }
 
   const explanation=explainCode(t.target,t.lang);
@@ -1025,14 +1178,28 @@ function renderTestResults(){
   const tagsHtml=explanation.constructs.map(c=>`<span class="expl-tag">${c}</span>`).join('');
   const modeLabel=t.mode.startsWith('time')?t.timeLimit+'s test':'prompt #'+(t.globalIdx+1);
   const main=document.getElementById('mainTest');
+  
+  const xpBadge = state.currentUser ? `<div style="display:inline-flex;align-items:center;gap:6px;background:rgba(203,166,247,.15);color:var(--accent);padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600;margin-left:8px;">+${xpGained} XP</div>` : '';
+  const levelMsg = leveledUp ? `<div style="margin-top:8px;font-weight:700;color:#a6e3a1">🎉 Level Up! You are now Level ${newLevel}.</div>` : '';
+  const streakBadge = streakMsg ? `<div style="font-size:13px;color:var(--text-dim);margin-top:8px;">${streakMsg}</div>` : '';
+
   main.innerHTML=`
     <div class="results">
       <div class="results-tabs">
         <button class="rtab active" onclick="showResultsTab('stats',this)">Statistics</button>
+        <button class="rtab" onclick="showResultsTab('learn',this)">Learn</button>
         <button class="rtab" onclick="showResultsTab('explain',this)">Explanation</button>
       </div>
+      
       <div id="rtab-stats">
         <div class="res-top"><div class="res-trophy">🏆</div><div><h2>${isPB?'New personal best!':'Nice work!'}</h2><p>${langName(t.lang)} · ${levelName(t.level)} · ${modeLabel}</p>${isPB?'<div class="res-pb">⭐ personal best</div>':''}</div></div>
+        
+        <div style="margin-bottom:20px;">
+            ${xpBadge}
+            ${levelMsg}
+            ${streakBadge}
+        </div>
+
         <div class="res-grid">
           <div class="res-stat"><div class="big" style="color:var(--accent)">${wpm}</div><div class="lbl">wpm</div></div>
           <div class="res-stat"><div class="big" style="color:var(--text-dim)">${raw}</div><div class="lbl">raw</div></div>
@@ -1041,18 +1208,30 @@ function renderTestResults(){
           ${state.prefs.showConsistency!==false?`<div class="res-stat"><div class="big" style="color:var(--accent)">${consistency}%</div><div class="lbl">consistency</div></div>`:''}
         </div>
         <div class="res-summary"><span class="ok">${correct}</span> correct · <span class="bad">${incorrect}</span> incorrect · of ${total} characters</div>
-        ${lbMsg ? `<div class="lb-progress" style="margin-bottom:20px">${lbMsg}</div>` : ''}
       </div>
+      
+      <div id="rtab-learn" class="hidden">
+        <div class="expl-summary">
+            <div class="expl-summary-head">📖 What this code does</div>
+            <p style="margin-bottom:12px;font-size:14px;line-height:1.7;">${explanation.purpose}</p>
+            <div class="section-title" style="margin-top:16px;margin-bottom:8px;">Key concepts used</div>
+            <div class="expl-tags">${tagsHtml || '<span style="color:var(--text-dim);font-size:13px">Basic syntax only</span>'}</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-dim);line-height:1.7">
+            <p>This snippet was drawn from our <strong>${levelName(t.level)}</strong> library for <strong>${langName(t.lang)}</strong>. It is designed to test your ability to type real-world code while familiarising you with common patterns.</p>
+        </div>
+      </div>
+
       <div id="rtab-explain" class="hidden">
-        <div class="expl-summary"><div class="expl-summary-head">✨ guide breakdown</div><p>${explanation.summary}</p>${tagsHtml?`<div class="expl-tags">${tagsHtml}</div>`:''}</div>
         <div class="explain-body">${breakdownHtml||'<div style="padding:20px;text-align:center;color:var(--text-dim);font-size:13px">Snippet too short to break down. Try a longer test!</div>'}</div>
       </div>
+
       ${!state.currentUser?`<div style="margin-top:18px;padding:12px 16px;background:rgba(203,166,247,.08);border:1px solid rgba(203,166,247,.2);border-radius:8px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>💡 Create an account to save your scores and appear on the leaderboard</span><button class="btn btn-primary" onclick="promptCreateAccount()" style="padding:6px 12px;font-size:12px">Sign up</button></div>`:''}
       <div class="res-actions" style="margin-top:24px"><button class="btn btn-primary" onclick="startTest()">Next test →</button><button class="btn btn-secondary" onclick="restartSameTest()">Repeat</button></div>
     </div>
   `;
 }
-function showResultsTab(name,btn){document.querySelectorAll('.rtab').forEach(b=>b.classList.toggle('active',b===btn));document.getElementById('rtab-stats').classList.toggle('hidden',name!=='stats');document.getElementById('rtab-explain').classList.toggle('hidden',name!=='explain');}
+function showResultsTab(name,btn){document.querySelectorAll('.rtab').forEach(b=>b.classList.toggle('active',b===btn));document.getElementById('rtab-stats').classList.toggle('hidden',name!=='stats');document.getElementById('rtab-learn').classList.toggle('hidden',name!=='learn');document.getElementById('rtab-explain').classList.toggle('hidden',name!=='explain');}
 function restartSameTest(){const t=state.test;t.typed='';t.startTime=null;t.endTime=null;t.status='idle';t.samples=[];t.correct=0;t.incorrect=0;t.afkFlagged=false;renderTestCode();updateTestStats();updateTestFooter();}
 let lbMode='daily';
 function switchLbTab(mode){lbMode=mode;document.querySelectorAll('[data-lb]').forEach(b=>b.classList.toggle('active',b.dataset.lb===mode));renderLeaderboard();}
@@ -1099,8 +1278,15 @@ function showProfile(){
   const u = ensureUserFields(state.currentUser);
   const joined = new Date(u.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
   
+  const level = getLevelFromXp(u.xp);
+  const currentLevelXp = getXpForLevel(level);
+  const nextLevelXp = getXpForLevel(level + 1);
+  const xpInLevel = u.xp - currentLevelXp;
+  const xpNeeded = nextLevelXp - currentLevelXp;
+  const xpPct = Math.min(100, Math.round((xpInLevel / xpNeeded) * 100));
+
   // Chart data
-  const hist = u.history.slice(-50); // last 50 tests
+  const hist = u.history.slice(-50); // last 50 tests for chart
   let chartSvg = '';
   if(hist.length > 1){
     const w = 800, h = 200, pad = 30;
@@ -1142,35 +1328,48 @@ function showProfile(){
   
   const renderPbBox = (modes) => {
     return `<div class="mt-pb-box">` + modes.map(m => {
+      const isWords = m.id === 'words';
+      
       const langOptions = LANGUAGES.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
-      // Default to python for display
-      const pb = u.pb[m.id + '_python'] || null;
+      const langSelect = `<select id="sel-pb-lang-${m.id}" onchange="updatePbCard('${m.id}', 'pb-val-${m.id}', 'pb-acc-${m.id}')" style="width:100%;">${langOptions}</select>`;
+
+      let levelSelect = '';
+      if (isWords) {
+        const levelOptions = LEVELS.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
+        levelSelect = `<select id="sel-pb-level-words" onchange="updatePbCard('words', 'pb-val-words', 'pb-acc-words')" style="width:100%;">${levelOptions}</select>`;
+      }
+
+      const pbKey = isWords ? `${m.id}_python_beginner` : `${m.id}_python`;
+      const pb = u.pb[pbKey] || null;
+
       return `
-        <div class="mt-pb-item">
-          <div class="arrow">▼</div>
-          <select onchange="updatePbCard(this)" data-mode="${m.id}" data-val-id="pb-val-${m.id}" data-acc-id="pb-acc-${m.id}">
-            ${langOptions}
-          </select>
-          <div class="val" id="pb-val-${m.id}">${pb ? pb.wpm : '-'}</div>
+        <div class="mt-pb-item" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div class="lbl" style="margin-top:0;margin-bottom:4px">${m.label}</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;width:100%;max-width:140px">
+            ${langSelect}
+            ${levelSelect}
+          </div>
+          <div class="val" id="pb-val-${m.id}" style="margin-top:8px">${pb ? pb.wpm : '-'}</div>
           <div class="acc" id="pb-acc-${m.id}">${pb ? pb.acc + '%' : '--'}</div>
-          <div class="lbl">${m.label}</div>
         </div>
       `;
     }).join('') + `</div>`;
   };
 
-  // Recent tests
-  const recent = u.history.slice().reverse().slice(0, 20);
+  // Recent tests (Limit 20)
+  const recent = u.history.slice().reverse();
   const recentHtml = recent.length ? recent.map(r => {
     const d = new Date(r.date).toLocaleDateString(undefined, {month:'short', day:'numeric'});
     const modeLabel = r.mode.startsWith('time') ? r.mode.replace('time','') + 's' : 'words';
+    const timeStr = r.time.toFixed(1) + 's';
     return `<div class="mt-rt-row">
       <div class="mode">${modeLabel}</div>
       <div class="wpm">${r.wpm} <span style="font-size:10px;color:var(--text-dim)">wpm</span></div>
       <div class="acc">${r.acc}%</div>
       <div class="lang">${langName(r.lang)}</div>
+      <div class="diff">${levelName(r.level)}</div>
+      <div class="time">${timeStr}</div>
       <div class="date">${d}</div>
-      <div></div>
     </div>`;
   }).join('') : '<div style="padding:24px;text-align:center;color:var(--text-dim);font-size:13px">No recent tests.</div>';
 
@@ -1181,7 +1380,17 @@ function showProfile(){
         <div class="mt-user-info">
           <h2>${u.username}</h2>
           <p>Joined ${joined}</p>
+          <div style="margin-top:8px;display:flex;gap:12px;align-items:center;">
+             <div style="background:var(--accent);color:#1a1a1a;font-weight:700;padding:4px 10px;border-radius:6px;font-size:13px">Level ${level}</div>
+             ${u.streak > 0 ? `<div style="color:#ff9f43;font-weight:700;font-size:13px">🔥 ${u.streak} day streak</div>` : ''}
+          </div>
         </div>
+      </div>
+      <div style="flex:1;max-width:400px;">
+          <div class="xp-bar-container">
+              <div class="xp-bar-info"><span>XP Progress</span><span>${xpInLevel} / ${xpNeeded} XP</span></div>
+              <div class="xp-bar-track"><div class="xp-bar-fill" style="width:${xpPct}%"></div></div>
+          </div>
       </div>
       <div class="mt-stats-grid">
         <div class="mt-stat"><div class="lbl">Tests Started</div><div class="val">${u.progress.testsStarted || 0}</div></div>
@@ -1210,22 +1419,27 @@ function showProfile(){
         <div>WPM</div>
         <div>Accuracy</div>
         <div>Language</div>
+        <div>Difficulty</div>
+        <div>Time</div>
         <div>Date</div>
-        <div></div>
       </div>
       <div style="max-height:400px;overflow-y:auto">${recentHtml}</div>
     </div>
   `;
 }
 
-function updatePbCard(selectEl) {
-  const mode = selectEl.dataset.mode;
-  const valId = selectEl.dataset.valId;
-  const accId = selectEl.dataset.accId;
-  const lang = selectEl.value;
-  const pbKey = mode + '_' + lang;
+function updatePbCard(mode, valId, accId) {
+  let lang, level = null;
+  if (mode === 'words') {
+    lang = document.getElementById('sel-pb-lang-words').value;
+    level = document.getElementById('sel-pb-level-words').value;
+  } else {
+    lang = document.getElementById('sel-pb-lang-' + mode).value;
+  }
   
+  const pbKey = level ? `${mode}_${lang}_${level}` : `${mode}_${lang}`;
   const pb = state.currentUser.pb[pbKey];
+  
   document.getElementById(valId).textContent = pb ? pb.wpm : '-';
   document.getElementById(accId).textContent = pb ? pb.acc + '%' : '--';
 }
@@ -1234,7 +1448,7 @@ function toggleChatbot(){const p=document.getElementById('chatbotPanel');p.class
 function sendChatMessage(e){e.preventDefault();const input=document.getElementById('chatbotInput');const text=input.value.trim();if(!text)return;addChatMsg('user',text);input.value='';setTimeout(()=>addChatMsg('bot',getBotReply(text.toLowerCase())),300);}
 function addChatMsg(role,text){const msgs=document.getElementById('chatbotMessages');const div=document.createElement('div');div.className='chat-msg '+role;div.textContent=text;msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;}
 function getBotReply(q){
-  if(/leaderboard|top|best|rank/.test(q))return"Leaderboard rules: only 15s and 60s tests count, you need 5 minutes (300s) of accumulated 15s/60s typing, you must be logged in, and only your fastest run per user shows. Switch between Today and All-Time tabs.";
+  if(/leaderboard|top|best|rank/.test(q))return"Leaderboard rules: only 15s and 60s tests count, you need 5 minutes (300s) of accumulated typing time across ALL tests, you must be logged in, and only your fastest run per user shows. Switch between Today and All-Time tabs.";
   if(/login|log in|signin|sign in/.test(q))return"Click Log in from the welcome screen, the guest topbar, or the auth screen tabs. You'll need the username and password you signed up with.";
   if(/signup|sign up|create account/.test(q))return"Click Create account or Sign up — from the welcome screen, guest banner, or topbar. Just pick a username and password, no email required.";
   if(/esc|options|settings/.test(q))return"Press Esc anywhere in the Tests tab to open the options panel — change theme, font, size, and toggle consistency / AFK detection. Press Esc again to close.";
@@ -1251,7 +1465,8 @@ function getBotReply(q){
   if(/accuracy|acc|mistake/.test(q))return"Accuracy = correct keystrokes divided by total keystrokes. Shown live in the stats bar and in your results.";
   if(/wpm|speed/.test(q))return"WPM (words per minute) counts correct characters, divided by 5, per minute.";
   if(/profile|stats|history/.test(q))return"Click your username in the top right corner (or the arrow pointing to it) while logged in to see your profile. It shows your overall stats, personal bests with language dropdowns, and a chart of your recent tests.";
-  if(/help|what can|hello|hi|hey/.test(q))return"Hi! I can help with: themes, fonts, modes, AFK detection, consistency, leaderboard rules, profile stats, lessons, accounts, or using Esc for options.";
+  if(/xp|level up|streak/.test(q))return"You earn XP based on WPM, time, and accuracy. If your accuracy drops below 75%, you gain 0 XP. Logging in daily and completing tests builds your streak! Check your Level and XP bar in your profile.";
+  if(/help|what can|hello|hi|hey/.test(q))return"Hi! I can help with: themes, fonts, modes, AFK detection, consistency, leaderboard rules, profile stats, XP/Levels, lessons, accounts, or using Esc for options.";
   return"I'm not sure about that yet. Try 'themes', 'modes', 'leaderboard', 'accounts', 'lessons', or 'esc options'. Say 'help' for a list.";
 }
 document.addEventListener('keydown',(e)=>{
