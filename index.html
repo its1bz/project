@@ -220,13 +220,49 @@ kbd{display:inline-block;padding:2px 7px;background:var(--bg-2);border:1px solid
 
 .mt-pb-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 @media(max-width:768px){.mt-pb-container{grid-template-columns:1fr}}
-.mt-pb-box{background:var(--bg-2);border-radius:12px;padding:20px;display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:12px}
-.mt-pb-item{position:relative;padding:10px;min-width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.mt-pb-item select{background:var(--bg-3);border:1px solid var(--border);color:var(--text);border-radius:4px;font-size:11px;padding:3px 6px;margin-top:4px;cursor:pointer;outline:none;font-family:inherit}
-.mt-pb-item select:hover{border-color:var(--accent)}
-.mt-pb-item .val{font-size:28px;font-weight:700;color:var(--text);line-height:1;margin-top:8px}
-.mt-pb-item .acc{font-size:12px;color:var(--text-dim);margin-top:4px}
-.mt-pb-item .lbl{font-size:11px;color:var(--text-dim);margin-top:4px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.mt-pb-box{background:var(--bg-2);border-radius:12px;padding:24px;display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:16px;box-shadow:0 4px 20px rgba(0,0,0,0.15)}
+
+/* Premium Dropdown Styles */
+.mt-pb-item{position:relative;padding:10px;min-width:90px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mt-pb-item .premium-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--bg-3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 24px 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236c7086' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    width: 100%;
+    max-width: 130px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.mt-pb-item .premium-select:hover {
+    border-color: var(--accent);
+    background-color: var(--bg);
+    box-shadow: 0 2px 8px rgba(203,166,247,0.15);
+}
+.mt-pb-item .premium-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(203,166,247,0.2);
+}
+.mt-pb-item .premium-select option {
+    background-color: var(--bg-2);
+    color: var(--text);
+    padding: 8px;
+}
+
+.mt-pb-item .val{font-size:32px;font-weight:800;color:var(--text);line-height:1;margin-top:12px;letter-spacing:-0.02em}
+.mt-pb-item .acc{font-size:13px;color:var(--text-dim);margin-top:6px;font-weight:500}
+.mt-pb-item .lbl{font-size:11px;color:var(--text-dim);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 
 .mt-chart-box{background:var(--bg-2);border-radius:12px;padding:24px;margin-bottom:16px;height:300px;display:flex;flex-direction:column}
 .mt-chart-box .section-title{margin-bottom:16px}
@@ -565,7 +601,6 @@ function explainCode(code, lang){
   if (charCount > 900) difficulty = 'complex';
   const langN = (LANGUAGES.find(l => l.id === lang) || {}).name || lang;
   
-  // High-level purpose description
   let purpose = `This is a ${langN} snippet. `;
   if (constructs.length === 0) purpose += `It mostly consists of simple statements and basic syntax without any special programming structures.`;
   else if (constructs.length === 1) purpose += `Its primary goal is to demonstrate how ${constructs[0]} work in this context.`;
@@ -769,13 +804,9 @@ function formatTime(sec){
   const s = Math.floor(sec%60);
   return `${m}:${s.toString().padStart(2,'0')}`;
 }
-// Level formula: Level 1 starts at 0 XP. Level 2 at 100 XP. Level 3 at 300. Level 4 at 600.
 function getLevelFromXp(xp) {
-  // XP for level n = 100 * (n * (n-1)) / 2
   let level = 1;
-  while (xp >= 100 * (level * (level + 1)) / 2) {
-    level++;
-  }
+  while (xp >= 100 * (level * (level + 1)) / 2) { level++; }
   return level;
 }
 function getXpForLevel(level) {
@@ -1331,25 +1362,25 @@ function showProfile(){
       const isWords = m.id === 'words';
       
       const langOptions = LANGUAGES.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
-      const langSelect = `<select id="sel-pb-lang-${m.id}" onchange="updatePbCard('${m.id}', 'pb-val-${m.id}', 'pb-acc-${m.id}')" style="width:100%;">${langOptions}</select>`;
+      const langSelect = `<select class="premium-select" id="sel-pb-lang-${m.id}" onchange="updatePbCard('${m.id}')">${langOptions}</select>`;
 
       let levelSelect = '';
       if (isWords) {
         const levelOptions = LEVELS.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
-        levelSelect = `<select id="sel-pb-level-words" onchange="updatePbCard('words', 'pb-val-words', 'pb-acc-words')" style="width:100%;">${levelOptions}</select>`;
+        levelSelect = `<select class="premium-select" id="sel-pb-level-words" onchange="updatePbCard('words')">${levelOptions}</select>`;
       }
 
       const pbKey = isWords ? `${m.id}_python_beginner` : `${m.id}_python`;
       const pb = u.pb[pbKey] || null;
 
       return `
-        <div class="mt-pb-item" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
-          <div class="lbl" style="margin-top:0;margin-bottom:4px">${m.label}</div>
-          <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;width:100%;max-width:140px">
+        <div class="mt-pb-item">
+          <div class="lbl">${m.label}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;width:100%;align-items:center;">
             ${langSelect}
             ${levelSelect}
           </div>
-          <div class="val" id="pb-val-${m.id}" style="margin-top:8px">${pb ? pb.wpm : '-'}</div>
+          <div class="val" id="pb-val-${m.id}" style="margin-top:12px">${pb ? pb.wpm : '-'}</div>
           <div class="acc" id="pb-acc-${m.id}">${pb ? pb.acc + '%' : '--'}</div>
         </div>
       `;
@@ -1428,7 +1459,7 @@ function showProfile(){
   `;
 }
 
-function updatePbCard(mode, valId, accId) {
+function updatePbCard(mode) {
   let lang, level = null;
   if (mode === 'words') {
     lang = document.getElementById('sel-pb-lang-words').value;
@@ -1438,10 +1469,10 @@ function updatePbCard(mode, valId, accId) {
   }
   
   const pbKey = level ? `${mode}_${lang}_${level}` : `${mode}_${lang}`;
-  const pb = state.currentUser.pb[pbKey];
+  const pb = state.currentUser.pb[pbKey] || null;
   
-  document.getElementById(valId).textContent = pb ? pb.wpm : '-';
-  document.getElementById(accId).textContent = pb ? pb.acc + '%' : '--';
+  document.getElementById('pb-val-' + mode).textContent = pb ? pb.wpm : '-';
+  document.getElementById('pb-acc-' + mode).textContent = pb ? pb.acc + '%' : '--';
 }
 
 function toggleChatbot(){const p=document.getElementById('chatbotPanel');p.classList.toggle('hidden');if(!p.classList.contains('hidden'))document.getElementById('chatbotInput').focus();}
